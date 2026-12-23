@@ -244,7 +244,7 @@ export const cv: CV = {
   ],
 
   skills: [
-    { category: "Languages", items: ["Python", "C#", "C++", "SQL", "JavaScript", "HTML", "CSS"] },
+    { category: "Languages", items: ["Python", "C#", "SQL", "JavaScript", "HTML", "CSS", "C++ (beginner)"] },
     { category: "Frameworks & APIs", items: ["FastAPI", "ASP.NET", "REST APIs", "HTTPX", "APScheduler"] },
     { category: "Data & Storage", items: ["PostgreSQL", "Supabase", "SQLAlchemy", "CouchDB", "Flyway"] },
     { category: "IoT & Integrations", items: ["ESP32", "MQTT", "Home Assistant", "Telegram", "Sportmonks API"] },
