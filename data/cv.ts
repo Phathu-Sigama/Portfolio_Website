@@ -25,20 +25,25 @@ export interface Identity {
   title: string;
   degree: string;
   location: string;
-  expected: string;
+  /** Where I am now in my studies, shown under the degree. */
+  status: string;
 }
 
 export interface EducationEntry {
   qualification: string;
   institution: string;
   status: string;
+  /** Distinction or award, shown in bold under the institution. */
+  achievement?: string;
+  /** Extra line, such as a conferral date. */
+  note?: string;
   subjects?: string[];
 }
 
 export interface ExperienceEntry {
   role: string;
   organisation: string;
-  period: string;
+  period?: string;
   highlights: string[];
 }
 
@@ -47,6 +52,8 @@ export interface ProjectEntry {
   tagline?: string;
   status?: string;
   context?: string;
+  /** Result or award, shown in bold under the context line. */
+  achievement?: string;
   link?: { label: string; href: string };
   stack: string[];
   highlights: string[];
@@ -84,14 +91,13 @@ export interface CV {
   projects: ProjectEntry[];
   skills: SkillGroup[];
   certifications: Certification[];
-  leadership: string[];
   references: string;
   contact: Contact;
 }
 
 export const sections: Section[] = [
   { id: "profile", label: "Profile", summary: "Who I am and what I am looking for" },
-  { id: "education", label: "Education", summary: "Degree and schooling" },
+  { id: "education", label: "Education", summary: "Degrees and schooling" },
   { id: "projects", label: "Projects", summary: "Technical and business projects" },
   { id: "experience", label: "Experience", summary: "Tutoring, internship and volunteer work" },
   { id: "skills", label: "Skills", summary: "Languages, frameworks and tools" },
@@ -104,34 +110,38 @@ export const cv: CV = {
     name: "Phathu Sigama",
     title: "Software Developer",
     degree: "BCom Information Systems",
-    location: "Cape Town & Johannesburg, South Africa",
-    expected: "Expected completion: 2026",
+    location: "Cape Town, South Africa",
+    status: "Starting Honours in Information Systems in 2027",
   },
 
   profile: [
-    "Final-year Bachelor of Commerce (Information Systems) student at the University of Cape Town with a strong interest in software development, cloud technologies and building scalable technology solutions. I enjoy turning ideas and business requirements into functional applications, working across the software development lifecycle from requirements and system design through to development, testing and deployment.",
-    "My experience includes developing software and IoT applications, working with technologies such as Python, C#, FastAPI, ASP.NET, PostgreSQL and cloud platforms, as well as exposure to enterprise systems consulting and business process digitisation. I am seeking a software development internship where I can strengthen my engineering skills, contribute to real-world projects and gain experience working within a professional development team on larger production systems.",
+    "I completed my BCom at the University of Cape Town with distinction in Information Systems. I’ll begin my Honours in Information Systems at UCT in 2027.",
+    "I built the backend for HiveMind, the top-ranked final-year project in my cohort, and develop APIs for Touchline, a football data platform. I’m seeking a software development internship where I can contribute to a team building and maintaining production systems.",
   ],
 
   education: [
     {
+      qualification: "Honours in Information Systems",
+      institution: "University of Cape Town",
+      status: "Starting in 2027",
+    },
+    {
       qualification: "Bachelor of Commerce in Information Systems",
       institution: "University of Cape Town",
-      status: "Expected completion: 2026",
+      status: "Requirements completed in 2026",
+      achievement: "Distinction in Information Systems",
+      note: "Conferral on 20 March 2027",
     },
     {
       qualification: "National Senior Certificate",
       institution: "Crawford International Ruimsig",
-      status: "Completed: 2023",
+      status: "2023",
       subjects: [
-        "Accounting",
-        "Computer Applications Technology",
-        "Life Orientation",
-        "Business Studies",
         "Information Technology",
+        "Computer Applications Technology",
         "Mathematics",
-        "English Home Language",
-        "Afrikaans First Additional Language",
+        "Accounting",
+        "Business Studies",
       ],
     },
   ],
@@ -142,10 +152,8 @@ export const cv: CV = {
       organisation: "University of Cape Town",
       period: "Feb 2025 – Jun 2026",
       highlights: [
-        "Facilitated weekly tutorials for INF1002F/S students, supporting a large first-year cohort.",
-        "Assisted students with systems analysis, Excel, Python and core Information Systems concepts.",
-        "Guided students through practical coursework and assignments, and ran consultation sessions to strengthen understanding.",
-        "Fostered collaborative learning and critical thinking, developing strong communication, mentoring and leadership skills.",
+        "Led weekly tutorials for first-year Information Systems students (INF1002F/S), covering systems analysis, Excel and Python.",
+        "Ran consultations to help students work through practical assignments and strengthen their understanding of course concepts.",
       ],
     },
     {
@@ -153,21 +161,17 @@ export const cv: CV = {
       organisation: "DotBlack",
       period: "One-month vacation internship",
       highlights: [
-        "Participated in client consultation and solution discovery meetings.",
-        "Analysed API documentation to understand integrations with the Symbility platform.",
-        "Assisted in translating business requirements into high-level implementation plans.",
-        "Worked alongside implementation consultants on systems integration and deployment, gaining practical exposure to REST APIs, enterprise software projects and technical documentation.",
+        "Joined client discovery meetings and helped translate business requirements into implementation plans.",
+        "Analysed the Symbility API documentation to understand how client systems could exchange data with the platform.",
+        "Worked with consultants on enterprise software integration and deployment, including REST APIs and technical documentation.",
       ],
     },
     {
-      role: "Volunteer Work",
-      organisation: "She Is Power (Non-Profit Organisation)",
-      period: "Volunteer",
+      role: "Information Systems Volunteer",
+      organisation: "She Is Power (non-profit organisation)",
       highlights: [
-        "Led the digitisation of the organisation's payment collection process, introducing and implementing the Yoco payment platform.",
-        "Redesigned payment collection and reconciliation workflows, replacing manual processes with digital systems.",
-        "Developed structured systems for recording and managing payments, improving financial administration.",
-        "Worked with stakeholders to identify operational challenges and recommend technology-driven solutions.",
+        "Introduced Yoco to digitise payment collection and worked with staff to redesign how they recorded and reconciled payments.",
+        "Identified gaps in the manual process with stakeholders and developed a consistent way to track payments for financial administration.",
       ],
     },
   ],
@@ -175,37 +179,46 @@ export const cv: CV = {
   projects: [
     {
       name: "HiveMind",
-      tagline: "Smart Beehive Monitoring Platform",
-      status: "Complete",
-      context: "University team project · Software Developer",
+      tagline: "Smart Beehive Monitoring",
+      status: "2026",
+      context: "Software Developer · University of Cape Town",
+      achievement: "1st place among final-year project teams · Team 16 scored 86.27%",
       link: { label: "www.beehivemind.co.za", href: "https://www.beehivemind.co.za" },
       stack: [
         "Python",
         "FastAPI",
         "CouchDB",
         "MQTT",
-        "ESP32/C++",
+        "HTTP",
+        "ESP32",
+        "C++",
         "JavaScript",
-        "HTML/CSS",
+        "HTML",
+        "CSS",
         "JWT",
         "bcrypt",
+        "Home Assistant",
+        "Telegram",
         "GitHub Actions",
         "Docker",
       ],
       highlights: [
-        "Developed an end-to-end IoT platform that collects real-time beehive data from ESP32-connected sensors via MQTT and HTTP and presents it through a responsive monitoring dashboard.",
-        "Built the Python/FastAPI backend with JWT and bcrypt authentication, sensor validation, duplicate detection and CouchDB persistence.",
-        "Implemented alerts, device-health monitoring, reporting, browser-based device onboarding, Home Assistant and Telegram integrations, and automated deployment.",
+        "Built a monitoring dashboard that displays live readings from ESP32-connected beehive sensors. The devices send data over MQTT and HTTP.",
+        "Developed a FastAPI backend that validates sensor readings, flags duplicates and stores data in CouchDB. Implemented authentication using JWT and bcrypt.",
+        "Added device onboarding, health checks, alerts and reports. Integrated Home Assistant and Telegram and automated deployment with GitHub Actions.",
       ],
     },
     {
       name: "Touchline",
-      tagline: "Sports Data Platform",
+      tagline: "Football Data Platform",
+      context: "Backend Developer",
+      link: { label: "www.touchlinesa.co.za", href: "https://www.touchlinesa.co.za" },
       stack: [
         "Python",
         "FastAPI",
         "SQLAlchemy",
-        "PostgreSQL/Supabase",
+        "PostgreSQL",
+        "Supabase",
         "Sportmonks API",
         "APScheduler",
         "HTTPX",
@@ -213,53 +226,46 @@ export const cv: CV = {
         "Docker",
       ],
       highlights: [
-        "Contributed to the backend design and development of a football data platform for collecting and processing sports statistics.",
-        "Handled data modelling, API integration and database design for match and player statistics.",
-        "Implemented automated scheduling and data synchronisation to keep datasets current.",
+        "Designed PostgreSQL tables and SQLAlchemy models for match and player statistics and contributed to the platform’s FastAPI backend.",
+        "Integrated the Sportmonks API and scheduled synchronisation jobs with APScheduler to keep football statistics up to date.",
       ],
     },
     {
-      name: "SANPC Credit Customer Onboarding",
+      name: "SANPC",
+      tagline: "Credit Customer Onboarding",
       context: "Business Process Improvement Project · SANPC (SFF)",
-      stack: ["IGOE process scoping", "Tableau"],
+      stack: ["Tableau", "IGOE process scoping"],
       highlights: [
-        "Collaborated in a five-person team to analyse and redesign customer onboarding through credit establishment.",
-        "Developed IGOE process scoping and Tableau reporting prototypes to identify delays, track document exceptions and monitor onboarding performance.",
-        "Recommended improvements to turnaround times, accountability and credit controls.",
+        "Worked in a team of five to map the steps from customer onboarding to credit approval and identify where applications stalled.",
+        "Used the IGOE framework to define the process and built Tableau prototypes to track delays, document exceptions and onboarding performance.",
+        "Recommended changes to clarify responsibilities, shorten turnaround times and strengthen credit controls.",
       ],
     },
   ],
 
   skills: [
     { category: "Languages", items: ["Python", "C#", "C++", "SQL", "JavaScript", "HTML", "CSS"] },
-    { category: "Frameworks & APIs", items: ["FastAPI", "ASP.NET", "REST APIs", "HTTP"] },
-    {
-      category: "Data & IoT",
-      items: ["PostgreSQL", "CouchDB", "MQTT", "ESP32", "Sensor validation", "Device health monitoring"],
-    },
-    { category: "DevOps & Tools", items: ["Git", "GitHub", "GitHub Actions", "Docker", "Excel", "Tableau", "Figma (basic)"] },
-    { category: "Security & Integrations", items: ["JWT", "bcrypt", "Home Assistant", "Telegram"] },
+    { category: "Frameworks & APIs", items: ["FastAPI", "ASP.NET", "REST APIs", "HTTPX", "APScheduler"] },
+    { category: "Data & Storage", items: ["PostgreSQL", "Supabase", "SQLAlchemy", "CouchDB", "Flyway"] },
+    { category: "IoT & Integrations", items: ["ESP32", "MQTT", "Home Assistant", "Telegram", "Sportmonks API"] },
+    { category: "Security", items: ["JWT", "bcrypt"] },
+    { category: "Development Tools", items: ["Git", "GitHub", "GitHub Actions", "Docker"] },
     {
       category: "Business Analysis",
-      items: ["IGOE process scoping", "Process redesign", "Requirements analysis", "Reporting prototypes"],
+      items: ["Requirements analysis", "Process redesign", "IGOE", "Tableau", "Excel"],
     },
   ],
 
   // The CV lists no certifications. Leave empty until real ones exist — the UI shows an honest empty state.
   certifications: [],
 
-  leadership: [
-    "Information Systems Tutor, University of Cape Town (2025–2026).",
-    "Information Systems Volunteer, She Is Power.",
-  ],
-
   references: "Available on request.",
 
   contact: {
     email: "phathu.sigama23@gmail.com",
-    phone: "071-742-6112",
+    phone: "071 742 6112",
     phoneHref: "tel:+27717426112",
-    location: "Cape Town & Johannesburg, South Africa",
+    location: "Cape Town, South Africa",
     github: "https://github.com/Phathu-Sigama",
     linkedin: "https://www.linkedin.com/in/phathu-sigama-805b82432/",
     cvFile: "/Phathu_Sigama_CV_2026.pdf",

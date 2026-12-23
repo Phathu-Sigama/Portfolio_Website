@@ -38,7 +38,7 @@ function render(id: SectionId) {
                 <li>{identity.title}</li>
                 <li>{identity.degree}</li>
                 <li>{identity.location}</li>
-                <li>{identity.expected}</li>
+                <li>{identity.status}</li>
               </ul>
             </div>
           </div>
@@ -59,6 +59,12 @@ function render(id: SectionId) {
                 <span className={styles.badge}>{entry.status}</span>
               </header>
               <p className={styles.org}>{entry.institution}</p>
+              {entry.achievement && (
+                <p>
+                  <strong>{entry.achievement}</strong>
+                </p>
+              )}
+              {entry.note && <p>{entry.note}</p>}
               {entry.subjects && (
                 <>
                   <h4 className={styles.subheading}>Subjects</h4>
@@ -83,6 +89,11 @@ function render(id: SectionId) {
                 {project.status && <span className={styles.badge}>{project.status}</span>}
               </header>
               {project.context && <p className={styles.org}>{project.context}</p>}
+              {project.achievement && (
+                <p>
+                  <strong>{project.achievement}</strong>
+                </p>
+              )}
               {project.link && (
                 <p>
                   <a href={project.link.href} target="_blank" rel="noopener noreferrer">
@@ -109,7 +120,7 @@ function render(id: SectionId) {
             <article key={job.role} className={styles.entry}>
               <header className={styles.entryHeader}>
                 <h3 className={styles.entryTitle}>{job.role}</h3>
-                <span className={styles.badge}>{job.period}</span>
+                {job.period && <span className={styles.badge}>{job.period}</span>}
               </header>
               <p className={styles.org}>{job.organisation}</p>
               <ul className={styles.bullets}>
@@ -119,14 +130,6 @@ function render(id: SectionId) {
               </ul>
             </article>
           ))}
-          <article className={styles.entry}>
-            <h3 className={styles.entryTitle}>Leadership &amp; professional development</h3>
-            <ul className={styles.bullets}>
-              {cv.leadership.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
         </>
       );
 

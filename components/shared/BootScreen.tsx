@@ -79,7 +79,7 @@ export default function BootScreen() {
         <p className={styles.footMobile} suppressHydrationWarning>
           © {YEAR} {cv.identity.name}
           <br />
-          Cape Town • Johannesburg
+          {cv.identity.location}
         </p>
       </div>
     </div>
